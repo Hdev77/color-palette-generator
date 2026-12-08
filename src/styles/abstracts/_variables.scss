@@ -1,0 +1,71 @@
+$color-primary: #7c3aed;
+$color-primary-hover: #6d28d9;
+$color-primary-dark: #5b21b6;
+
+$color-text-primary: #292633;
+$color-text-secondary: #777383;
+$color-text-muted: #898594;
+$color-text-dark: #333333;
+
+$color-white: #ffffff;
+$color-background: #faf9fc;
+$color-background-secondary: #f3f0fa;
+$color-background-hover: #e9e1f8;
+$color-background-light: #f7f5fa;
+
+$color-border: #e8e5ee;
+$color-border-secondary: #d6d3e1;
+
+$font-size-xs: 1rem;
+$font-size-sm: 1.2rem;
+$font-size-md: 1.3rem;
+$font-size-base: 1.4rem;
+$font-size-lg: 1.5rem;
+$font-size-xl: 1.6rem;
+$font-size-2xl: 1.8rem;
+$font-size-3xl: 2rem;
+
+$font-size-heading-min: 2.8rem;
+$font-size-heading-max: 4rem;
+
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extrabold: 800;
+
+$spacing-xs: 0.4rem;
+$spacing-sm: 0.6rem;
+$spacing-md: 0.8rem;
+$spacing-lg: 1rem;
+$spacing-xl: 1.2rem;
+$spacing-2xl: 1.4rem;
+$spacing-3xl: 1.6rem;
+$spacing-4xl: 1.8rem;
+$spacing-5xl: 2rem;
+$spacing-6xl: 2.4rem;
+$spacing-7xl: 3.2rem;
+$spacing-8xl: 3.6rem;
+$spacing-9xl: 4.8rem;
+$spacing-10xl: 5.6rem;
+$spacing-11xl: 6.4rem;
+
+$border-radius-xs: 0.4rem;
+$border-radius-sm: 0.6rem;
+$border-radius-md: 0.7rem;
+$border-radius-lg: 0.8rem;
+$border-radius-xl: 1rem;
+$border-radius-2xl: 1.2rem;
+
+$border-width: 0.1rem;
+$border-color-transparent: transparent;
+$border-color-subtle: rgba(0, 0, 0, 0.08);
+
+$shadow-focus: 0 0 0 0.1rem $color-primary;
+$shadow-hover: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.12);
+
+$transition-fast: 0.2s ease;
+
+$breakpoint-xs: 400px;
+$breakpoint-sm: 600px;
+$breakpoint-md: 700px;
+$breakpoint-lg: 900px;

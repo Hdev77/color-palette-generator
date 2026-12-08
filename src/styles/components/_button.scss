@@ -1,0 +1,74 @@
+@use "../abstracts/variables" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-md;
+  border: $border-width solid transparent;
+  border-radius: $border-radius-lg;
+  font: inherit;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition:
+    background-color $transition-fast,
+    color $transition-fast,
+    border-color $transition-fast,
+    opacity $transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--small {
+    min-height: $spacing-7xl;
+    padding: $spacing-sm $spacing-xl;
+    font-size: $font-size-sm;
+  }
+
+  &--medium {
+    min-height: 4rem;
+    padding: 0.9rem $spacing-4xl;
+    font-size: $font-size-base;
+  }
+
+  &--large {
+    min-height: $spacing-9xl;
+    padding: $spacing-xl $spacing-6xl;
+    font-size: $font-size-xl;
+  }
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-white;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-background-secondary;
+    color: $color-primary-dark;
+
+    &:hover:not(:disabled) {
+      background-color: $color-background-hover;
+    }
+  }
+
+  &--outline {
+    background-color: transparent;
+    border-color: $color-border-secondary;
+    color: $color-text-dark;
+
+    &:hover:not(:disabled) {
+      background-color: $color-background-light;
+      border-color: $color-primary;
+    }
+  }
+
+  &--loading {
+    cursor: wait;
+  }
+}

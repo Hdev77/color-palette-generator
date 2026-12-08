@@ -1,0 +1,325 @@
+@use "../abstracts/variables" as *;
+
+.color-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-5xl;
+  width: 100%;
+
+  &__preview {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: $spacing-3xl;
+    padding: $spacing-5xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-2xl;
+    background-color: $color-background;
+  }
+
+  &__swatch {
+    width: 7.6rem;
+    height: 7.6rem;
+    flex-shrink: 0;
+    border: $border-width solid $border-color-subtle;
+    border-radius: $border-radius-xl;
+  }
+
+  &__preview-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: $spacing-sm;
+    min-width: 0;
+  }
+
+  &__preview-label {
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+    color: $color-text-muted;
+  }
+
+  &__preview-value {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    letter-spacing: 0.05rem;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-5xl;
+    min-width: 0;
+    padding: $spacing-6xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-2xl;
+    background-color: $color-white;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+  }
+
+  &__hex-input {
+    width: 100%;
+    height: 4.6rem;
+    padding: 0 $spacing-2xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-lg;
+    background-color: $color-background;
+    color: $color-text-primary;
+    font-family: monospace;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.05rem;
+    outline: none;
+    transition: border-color $transition-fast;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__channels {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-6xl;
+  }
+
+  &__channel {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+  }
+
+  &__channel-label {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  &__range {
+    width: 100%;
+    height: $spacing-sm;
+    margin: 0.4rem 0;
+    border-radius: $border-radius-xl;
+    background-color: $color-border;
+    accent-color: $color-primary;
+    cursor: pointer;
+    appearance: none;
+
+    &::-webkit-slider-thumb {
+      width: $spacing-3xl;
+      height: $spacing-3xl;
+      border: 0.2rem solid $color-white;
+      border-radius: 50%;
+      background-color: $color-primary;
+      box-shadow: $shadow-focus;
+      cursor: pointer;
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: $spacing-xl;
+      height: $spacing-xl;
+      border: 0.2rem solid $color-white;
+      border-radius: 50%;
+      background-color: $color-primary;
+      box-shadow: $shadow-focus;
+      cursor: pointer;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $color-primary;
+      outline-offset: 0.4rem;
+    }
+  }
+
+  &__input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    align-self: flex-end;
+  }
+
+  &__number {
+    width: 7.6rem;
+    height: 3.6rem;
+    padding: 0 $spacing-md;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-md;
+    background-color: $color-background;
+    color: $color-text-primary;
+    font-family: inherit;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    text-align: center;
+    outline: none;
+    transition: border-color $transition-fast;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+
+    &[type="number"] {
+      appearance: textfield;
+    }
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      margin: 0;
+      appearance: none;
+    }
+  }
+
+  &__unit {
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+
+  &__section {
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__palette-group {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+  }
+
+  &__palette-title {
+    margin: 0;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-secondary;
+  }
+
+  &__palette {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $spacing-xl;
+
+    &--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &--three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__palette-item {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    height: 9rem;
+    padding: $spacing-md $spacing-xs;
+    overflow: hidden;
+    border: $border-width solid $border-color-subtle;
+    border-radius: $border-radius-lg;
+    cursor: pointer;
+    transition:
+      transform $transition-fast,
+      box-shadow $transition-fast;
+
+    &:hover {
+      transform: translateY(-0.3rem);
+      box-shadow: $shadow-hover;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $color-primary;
+      outline-offset: 0.3rem;
+    }
+  }
+
+  &__palette-value {
+    max-width: 100%;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-xs;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: $color-text-primary;
+    font-family: monospace;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  &__copy-button {
+    align-self: flex-start;
+    min-height: 3.6rem;
+    padding: 0 $spacing-2xl;
+    border: $border-width solid $color-primary;
+    border-radius: $border-radius-md;
+    background-color: $color-white;
+    color: $color-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition:
+      background-color $transition-fast,
+      color $transition-fast;
+
+    &:hover {
+      background-color: $color-primary;
+      color: $color-white;
+    }
+
+    &:focus-visible {
+      outline: 0.2rem solid $color-primary;
+      outline-offset: 0.3rem;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .color-editor {
+    grid-template-columns: 1fr;
+
+    &__section {
+      padding: $spacing-5xl;
+    }
+
+    &__palette {
+      gap: $spacing-md;
+    }
+
+    &__palette-item {
+      height: 7.6rem;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-xs) {
+  .color-editor {
+    &__preview {
+      padding: $spacing-2xl;
+    }
+
+    &__swatch {
+      width: 6rem;
+      height: 6rem;
+    }
+
+    &__preview-value {
+      font-size: $font-size-xl;
+    }
+
+    &__section {
+      padding: $spacing-3xl;
+    }
+
+    &__palette {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

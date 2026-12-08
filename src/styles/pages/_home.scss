@@ -1,0 +1,277 @@
+@use "../abstracts/variables" as *;
+
+.home {
+  width: calc(100% - 4.8rem);
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: $spacing-10xl 0;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-6xl;
+    margin-bottom: $spacing-10xl;
+  }
+
+  &__intro {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp($font-size-heading-min, 4vw, $font-size-heading-max);
+    font-weight: $font-weight-extrabold;
+    color: $color-text-primary;
+  }
+
+  &__description {
+    margin: 0;
+    font-size: $font-size-lg;
+    line-height: 1.7;
+    color: $color-text-secondary;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xl;
+  }
+
+  &__palette-section,
+  &__picker-section,
+  &__saved-section {
+    margin-bottom: $spacing-9xl;
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-3xl;
+    margin-bottom: $spacing-5xl;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+  }
+
+  &__color-count {
+    font-size: $font-size-md;
+    color: $color-text-muted;
+  }
+
+  &__picker-content {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: $spacing-7xl;
+    padding: $spacing-6xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-2xl;
+    background-color: $color-white;
+  }
+
+  &__select-label {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    font-size: $font-size-base;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__select {
+    min-width: 22rem;
+    min-height: 4.4rem;
+    padding: 0 $spacing-xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-lg;
+    background-color: $color-white;
+    color: $color-text-primary;
+    font: inherit;
+    outline: none;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__saved-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $spacing-3xl;
+  }
+
+  &__saved-item {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: $spacing-3xl;
+    padding: $spacing-3xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-2xl;
+    background-color: $color-white;
+  }
+
+  &__saved-colors {
+    display: flex;
+    flex: 1;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  &__saved-color {
+    flex: 1;
+    height: 4.8rem;
+    min-width: 0;
+    border-radius: $border-radius-sm;
+  }
+
+  &__saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  &__empty-message {
+    padding: $spacing-7xl;
+    border: $border-width dashed $color-border-secondary;
+    border-radius: $border-radius-2xl;
+    color: $color-text-muted;
+    text-align: center;
+  }
+
+  &__generator-section {
+    margin-bottom: $spacing-9xl;
+    padding: $spacing-6xl;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-2xl;
+    background-color: $color-white;
+  }
+
+  &__generator-controls {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: $spacing-7xl;
+  }
+
+  &__save-message {
+    margin: -3.6rem 0 $spacing-9xl;
+    font-size: $font-size-base;
+    color: $color-text-secondary;
+  }
+
+  &__saved-name {
+    margin: 0;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  &__saved-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xl;
+  }
+
+  &__rename-trigger {
+    padding: $spacing-xs $spacing-md;
+    border: none;
+    background: transparent;
+    color: $color-primary;
+    font: inherit;
+    font-size: $font-size-sm;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__rename {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  &__rename-input {
+    min-width: 15rem;
+    min-height: 3.6rem;
+    padding: 0 $spacing-lg;
+    border: $border-width solid $color-border;
+    border-radius: $border-radius-sm;
+    outline: none;
+    font: inherit;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+
+  &__rename-actions {
+    display: flex;
+    gap: $spacing-md;
+  }
+
+  &__saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .home {
+    &__header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__saved-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .home {
+    width: calc(100% - 3.2rem);
+    padding: $spacing-7xl 0;
+
+    &__actions {
+      width: 100%;
+
+      .button {
+        flex: 1;
+      }
+    }
+
+    &__picker-content {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-6xl;
+      padding: $spacing-6xl;
+      border: $border-width solid $color-border;
+      border-radius: $border-radius-2xl;
+      background-color: $color-white;
+    }
+
+    &__saved-item {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__saved-colors {
+      width: 100%;
+    }
+  }
+}
